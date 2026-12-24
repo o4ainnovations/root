@@ -31,19 +31,19 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://o4ainnovations.com"),
+  metadataBase: new URL("https://www.o4ainnovations.com"),
   title: {
-    default: "O4A | A Holding Company",
+    default: "O4A Innovations | Nigeria-based Investment Company",
     template: "%s | O4A",
   },
   description:
-    "O4A is a holding company that builds, operates, and invests in companies, products, and projects.",
+    "O4A Innovations is a Nigeria-based investment company that builds, operates, and invests in software businesses and selected ventures. Explore our companies and products on O4A World.",
   openGraph: {
     type: "website",
     siteName: "O4A",
-    title: "O4A | A Holding Company",
+    title: "O4A Innovations | Nigeria-based Investment Company",
     description:
-      "O4A is a holding company that builds, operates, and invests in companies, products, and projects.",
+      "O4A Innovations is a Nigeria-based investment company that builds, operates, and invests in software businesses and selected ventures. Explore our companies and products on O4A World.",
   },
   alternates: {
     canonical: COMPANY.url,
@@ -80,14 +80,14 @@ export default function RootLayout({
         </AuthProvider>
       </body>
       <Analytics />
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-6T8N5CBPG0"></script>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${COMPANY.gaId}`}></script>
       <script
         dangerouslySetInnerHTML={{
           __html: `
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-6T8N5CBPG0');
+            gtag('config', '${COMPANY.gaId}');
           `,
         }}
       />

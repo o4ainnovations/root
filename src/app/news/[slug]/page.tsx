@@ -11,13 +11,15 @@ import type { PressRelease } from "@/types";
 
 const PRESS_QUERY = `*[_type == "pressRelease" && slug.current == $slug][0] {
   _id,
+  _updatedAt,
   title,
   "slug": slug.current,
   date,
   body,
   category,
   featured,
-  pdf
+  pdf,
+  seo
 }`;
 
 export async function generateMetadata({
@@ -32,11 +34,18 @@ export async function generateMetadata({
   if (!release) return { title: "Not Found" };
 
   return buildMetadata({
-    title: release.title,
-    description: `Press release — ${release.title}`,
+    title: release.seo?.metaTitle || release.title,
+    description:
+      release.seo?.metaDescription ||
+      `Official announcement from O4A Innovations — ${release.title}`,
     path: `/news/${release.slug}`,
+    keywords: release.seo?.keywords,
     ogType: "article",
-    article: { publishedTime: release.date },
+    article: {
+      publishedTime: release.date,
+      modifiedTime: release._updatedAt,
+      section: release.category,
+    },
   });
 }
 
@@ -57,6 +66,7 @@ export default async function PressReleasePage({
   const date = new Date(release.date);
   const categoryLabels: Record<string, string> = {
     corporate: "Corporate",
+    investment: "Investment",
     product: "Product",
     partnership: "Partnership",
   };
@@ -69,6 +79,10 @@ export default async function PressReleasePage({
         url: `${COMPANY.url}/news/${slug}`,
         imageUrl: COMPANY.ogImage.url,
         datePublished: release.date,
+        dateModified: release._updatedAt,
+        description: release.seo?.metaDescription || release.title,
+        articleSection: release.category,
+        keywords: release.seo?.keywords,
       })} id="article" />
       <div className="mx-auto max-w-3xl px-6 py-16">
       <FadeIn>

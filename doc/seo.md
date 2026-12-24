@@ -33,15 +33,15 @@ export const COMPANY = {
   name: "O4A",
   legalName: "O4A Innovations Ltd",
   alternateName: ["O4A", "O4A Innovations"],
-  url: "https://o4ainnovations.com",
+  url: "https://www.o4ainnovations.com",
   description:
     "O4A Innovations is a visionary software company spearheading the next generation of global tech players in Nigeria. As a parent founder company, we are dedicated to designing and launching innovative ventures that are built to scale and dominate the ever-evolving tech landscape.",
   slogan: "Building the Technologies that power the future.",
   foundingDate: "2026",
 
-  logo: "https://o4ainnovations.com/images/og/logo.png",
+  logo: "https://www.o4ainnovations.com/images/og/logo.png",
   ogImage: {
-    url: "https://o4ainnovations.com/images/og/o4a.png",
+    url: "https://www.o4ainnovations.com/images/og/o4a.png",
     width: 1200,
     height: 630,
     alt: "O4A Innovations — Building the Technologies that power the future.",
@@ -66,7 +66,7 @@ export const COMPANY = {
   },
 
   googleVerification: "",  // DNS-verified, not meta tag
-  gaId: "G-TZ184430DR",
+  gaId: "G-6T8N5CBPG0",
 };
 ```
 
@@ -322,8 +322,8 @@ Disallow: /api/
 User-agent: GPTBot
 Disallow: /
 
-Sitemap: https://o4ainnovations.com/sitemap-index.xml
-Sitemap: https://o4ainnovations.com/sitemap-news.xml
+Sitemap: https://www.o4ainnovations.com/sitemap-index.xml
+Sitemap: https://www.o4ainnovations.com/sitemap-news.xml
 ```
 
 ---

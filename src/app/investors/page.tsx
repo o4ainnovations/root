@@ -1,4 +1,5 @@
 import { sanityFetch, sanityClientFresh } from "@/lib/sanity";
+import Link from "next/link";
 import { DownloadList } from "@/components/sections/download-list";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { buildMetadata, BreadcrumbSchema } from "@/lib/seo";
@@ -46,7 +47,7 @@ export default async function InvestorsPage() {
             Investor Relations
           </h1>
           <p className="font-serif text-lg text-muted-foreground mt-4 leading-relaxed max-w-2xl">
-            {(b.introText as string) || "O4A is a privately held company. We are committed to transparency and long-term value creation for all stakeholders."}
+            {(b.introText as string) || "O4A Innovations is a privately held investment company. This page sets out our investment programme, governance, and contact details for founders, companies, and partners."}
           </p>
         </div>
       </ScrollReveal>
@@ -56,11 +57,73 @@ export default async function InvestorsPage() {
           <ScrollReveal>
             <section>
               <h2 className="font-heading text-2xl font-bold text-ink mb-6 border-b border-hairline pb-3">
-                {(b.ownershipHeading as string) || "Ownership &amp; Structure"}
+                Investment Programme
+              </h2>
+              <div className="space-y-4 font-serif text-lg leading-relaxed">
+                <p>
+                  O4A Innovations reviews proposals from founders, companies, and businesses
+                  seeking capital, partnership, or operational support. Software is our core
+                  focus; for non-software ventures our current investment focus is Nigeria.
+                </p>
+                <p className="text-muted-foreground">
+                  Read the{" "}
+                  <Link
+                    href="/news/o4a-innovations-opens-investment-programme"
+                    className="text-ink underline underline-offset-2 hover:text-gold transition-colors"
+                  >
+                    programme announcement
+                  </Link>{" "}
+                  and the supporting documentation:
+                </p>
+                <ul className="list-disc space-y-2 pl-6 text-base">
+                  <li>
+                    <Link
+                      href="/doc/investment-framework"
+                      className="text-ink underline underline-offset-2 hover:text-gold transition-colors"
+                    >
+                      Investment framework
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/doc/general-venture-requirements"
+                      className="text-ink underline underline-offset-2 hover:text-gold transition-colors"
+                    >
+                      General venture requirements
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/doc/software-requirements"
+                      className="text-ink underline underline-offset-2 hover:text-gold transition-colors"
+                    >
+                      Software business &amp; product requirements
+                    </Link>
+                  </li>
+                </ul>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  This programme is an internal review process, not a public offer or
+                  solicitation of securities. See our{" "}
+                  <Link
+                    href="/legal#investment-terms"
+                    className="underline hover:text-gold transition-colors"
+                  >
+                    investment programme legal notice
+                  </Link>
+                  .
+                </p>
+              </div>
+            </section>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <section>
+              <h2 className="font-heading text-2xl font-bold text-ink mb-6 border-b border-hairline pb-3">
+                {(b.ownershipHeading as string) || "Ownership & Structure"}
               </h2>
               <div className="space-y-4 font-serif text-lg leading-relaxed">
                 <p style={{ whiteSpace: 'pre-line' }}>
-                  {(b.ownershipBody as string) || `O4A is a privately held holding company. We are not publicly traded and do not offer securities to the public. Our capital comes from the founding team and strategic partnerships.
+                  {(b.ownershipBody as string) || `O4A Innovations is a privately held investment company. We are not publicly traded and do not offer securities or investment products to the public. Our capital comes from the founding team and private strategic partners.
 
 This structure allows us to make decisions based on long-term value creation rather than quarterly earnings pressure. We invest with a multi-decade time horizon.`}
                 </p>

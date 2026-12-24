@@ -46,12 +46,13 @@ const MESSAGES_QUERY = `*[_type == "contactSubmission"] | order(_createdAt desc)
   _createdAt
 }`;
 
-const CATEGORIES = ["general", "media", "investor", "partnership", "legal"] as const;
+const CATEGORIES = ["general", "media", "investor", "investment", "partnership", "legal"] as const;
 
 const categoryStyles: Record<string, string> = {
   general: "border-slate-500 text-slate-600",
   media: "border-purple-600 text-purple-600",
   investor: "border-emerald-600 text-emerald-600",
+  investment: "border-blue-600 text-blue-600",
   partnership: "border-amber-600 text-amber-600",
   legal: "border-red-600 text-red-600",
 };

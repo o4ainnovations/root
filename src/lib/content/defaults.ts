@@ -3,7 +3,7 @@ import { COMPANY } from "@/lib/seo/constants";
 export const HOME_DEFAULTS = {
   metaTitle: "Home",
   metaDescription:
-    "O4A is a holding company that builds, operates, and invests in companies, products, and projects.",
+    "O4A Innovations is a Nigeria-based investment company that builds, operates, and invests in software businesses and selected ventures. Explore our companies and products on O4A World.",
   companyName: "O4A",
   tagline: "A holding company. Building and operating businesses.",
   portfolioLabel: "Portfolio",
@@ -25,7 +25,7 @@ export const PORTFOLIO_DEFAULTS = {
 export const ABOUT_DEFAULTS = {
   metaTitle: "About",
   metaDescription: "Learn about O4A — our mission, governance, and leadership.",
-  missionText: `O4A exists to build, operate, and invest in businesses that solve meaningful problems. We are a holding company that provides capital, operational expertise, and strategic guidance to our portfolio companies, allowing them to focus on what they do best.
+  missionText: `O4A Innovations is an investment company that founds, builds, operates, and invests in businesses that solve meaningful problems. Software is our core focus; for non-software ventures we invest primarily in Nigeria. We provide capital, operational expertise, and strategic guidance to the companies we build and back, allowing their teams to focus on what they do best.
 
 Our approach is patient and long-term. We do not flip companies — we build them. We invest in exceptional teams, provide the resources they need to succeed, and maintain ownership over decades, not quarters.
 
@@ -33,9 +33,9 @@ Integrity, operational excellence, and a relentless focus on creating value defi
   timelineYear: "2026",
   timelineTitle: "O4A Founded",
   timelineDesc:
-    "O4A was established as a holding company to build, operate, and invest in transformative businesses across technology, media, and services.",
+    "O4A Innovations was established as an investment company to found, build, and back software businesses and selected ventures, with a focus on Nigeria.",
   foundedYear: "2026",
-  headquarters: "United Kingdom",
+  headquarters: "Nigeria",
   structure: "Private Holding Company",
 };
 
@@ -44,11 +44,11 @@ export const INVESTORS_DEFAULTS = {
   metaDescription:
     "Investor information for O4A — governance, financials, and reports.",
   introText:
-    "O4A is a privately held company. We are committed to transparency and long-term value creation for all stakeholders.",
+    "O4A Innovations is a privately held investment company. This page sets out our investment programme, governance, and contact details for founders, companies, and partners.",
   ownershipHeading: "Ownership & Structure",
-  ownershipBody: `O4A is a privately held holding company. We are not publicly traded and do not offer securities to the public. Our capital comes from the founding team and strategic partnerships.
+  ownershipBody: `O4A Innovations is a privately held investment company. We are not publicly traded and do not offer securities or investment products to the public. Our capital comes from the founding team and private strategic partners.
 
-This structure allows us to make decisions based on long-term value creation rather than quarterly earnings pressure. We invest with a multi-decade time horizon.`,
+This structure allows us to make decisions based on long-term value creation rather than quarterly earnings pressure. We invest with a long-term time horizon.`,
   governanceHeading: "Governance",
   governanceBody: `O4A is governed by its Board of Directors, which provides strategic oversight and ensures the company operates in accordance with its fiduciary duties and ethical standards.
 
@@ -80,7 +80,7 @@ export const CAREERS_DEFAULTS = {
     "Join O4A and help build the next generation of companies. We seek exceptional people who think in decades, not quarters.",
   whyO4AText: `We believe the best companies are built over decades. At O4A, you will work on enduring problems with talented people who share a commitment to excellence and integrity.
 
-As a holding company, careers at O4A span multiple industries, business models, and stages of growth. One day you might be incubating a new venture; the next, optimizing operations at a mature subsidiary.`,
+As an investment company, careers at O4A span multiple industries, business models, and stages of growth. One day you might be incubating a new venture; the next, optimizing operations at a mature subsidiary.`,
   value1Title: "Long-Term Thinking",
   value1Desc:
     "We make decisions with a multi-decade horizon. Speed is good; direction is better.",
@@ -100,14 +100,14 @@ As a holding company, careers at O4A span multiple industries, business models, 
 export const CONTACT_DEFAULTS = {
   metaTitle: "Contact",
   metaDescription:
-    "Get in touch with O4A. For media, investor, partnership, and general inquiries.",
+    "Get in touch with O4A Innovations. Use the contact form for general inquiries, or email media, investor, or partnership teams directly.",
   introText:
     "Select the appropriate category below. We respond to all inquiries within 2 business days.",
   generalEmail: COMPANY.contact.general,
   pressEmail: COMPANY.contact.press,
   investorsEmail: COMPANY.contact.investors,
   partnershipsEmail: COMPANY.contact.partnerships,
-  officeLocation: "United Kingdom",
+  officeLocation: "Nigeria",
 };
 
 export const ESG_DEFAULTS = {

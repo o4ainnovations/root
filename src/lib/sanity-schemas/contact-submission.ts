@@ -26,6 +26,7 @@ const contactSubmission = {
           { title: "General Inquiry", value: "general" },
           { title: "Media / Press", value: "media" },
           { title: "Investor Relations", value: "investor" },
+          { title: "Investment Proposal", value: "investment" },
           { title: "Partnership Inquiry", value: "partnership" },
           { title: "Legal / Compliance", value: "legal" },
         ],

@@ -35,7 +35,7 @@
 | NextAuth | Authentication (GitHub OAuth) | OAuth app configured |
 | Vercel | Hosting | cname.vercel-dns.com |
 | Cloudflare | DNS, CDN proxy, email routing | Nameservers |
-| Google Analytics | Analytics | `G-TZ184430DR` |
+| Google Analytics | Analytics | `G-6T8N5CBPG0` |
 | Resend | Email notifications (planned) | Not yet configured |
 | reCAPTCHA | Spam prevention (planned) | Not yet configured |
 
@@ -399,7 +399,7 @@ Full inbox functionality:
 - NextAuth v4 with GitHub OAuth provider
 - JWT session strategy (no database)
 - All `/admin/*` routes protected by layout-level `getServerSession()`
-- Callback URLs: `http://localhost:3000/api/auth/callback/github` (dev) / `https://o4ainnovations.com/api/auth/callback/github` (prod)
+- Callback URLs: `http://localhost:3000/api/auth/callback/github` (dev) / `https://www.o4ainnovations.com/api/auth/callback/github` (prod)
 
 ### 9.2 Access Control (`/admin/access`)
 - List of authorized GitHub usernames stored in Sanity (`authorizedUser` type)

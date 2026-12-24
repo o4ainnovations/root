@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { sanityClientFresh } from "@/lib/sanity";
 import { buildMetadata, JsonLd, buildCorporationSchema, buildWebSiteSchema, BreadcrumbSchema } from "@/lib/seo";
+import { COMPANY } from "@/lib/seo/constants";
 import type { PageContent } from "@/types";
 
 export async function generateMetadata() {
@@ -11,8 +12,15 @@ export async function generateMetadata() {
     title: pageContent?.seo?.metaTitle || "Home",
     description:
       pageContent?.seo?.metaDescription ||
-      "O4A is a holding company that builds, operates, and invests in companies, products, and projects.",
+      "O4A Innovations is a Nigeria-based investment company that builds, operates, and invests in software businesses and selected ventures. Explore our companies and products on O4A World.",
     path: "/",
+    keywords: [
+      "O4A Innovations",
+      "O4A World",
+      "Nigeria investment company",
+      "software investment",
+      "venture investment Nigeria",
+    ],
   });
 }
 
@@ -60,6 +68,12 @@ export default async function HomePage() {
               {link.label}
             </Link>
           ))}
+          <a
+            href={COMPANY.worldUrl}
+            className="nav-link text-[0.75rem]"
+          >
+            O4A World
+          </a>
         </nav>
       </div>
 

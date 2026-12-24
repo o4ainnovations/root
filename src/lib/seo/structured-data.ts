@@ -2,23 +2,51 @@ import { COMPANY } from "./constants";
 import { BreadcrumbItem, NewsArticleConfig, PersonConfig, JobPostingConfig, EventConfig } from "./types";
 
 export function buildCorporationSchema() {
+  const contactPoints = [
+    { type: "media relations", email: COMPANY.contact.press },
+    { type: "investor relations", email: COMPANY.contact.investors },
+    { type: "partnerships", email: COMPANY.contact.partnerships },
+  ]
+    .filter((item) => item.email)
+    .map((item) => ({
+      "@type": "ContactPoint",
+      email: item.email,
+      contactType: item.type,
+      areaServed: "NG",
+      availableLanguage: ["en"],
+    }));
+
   return {
     "@context": "https://schema.org",
+    "@id": `${COMPANY.url}/#organization`,
     "@type": "Corporation",
     name: COMPANY.name,
     legalName: COMPANY.legalName,
     alternateName: COMPANY.alternateName,
     url: COMPANY.url,
     sameAs: COMPANY.sameAs,
-    logo: COMPANY.logo,
+    logo: {
+      "@type": "ImageObject",
+      url: COMPANY.logo,
+    },
     description: COMPANY.description,
     slogan: COMPANY.slogan,
     foundingDate: COMPANY.foundingDate,
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: COMPANY.contact.general,
-      contactType: "customer service",
+    knowsAbout: [
+      "software development",
+      "technology investment",
+      "venture investment",
+      "Nigeria technology",
+      "holding company operations",
+    ],
+    brand: {
+      "@type": "Brand",
+      name: "O4A World",
+      url: COMPANY.worldUrl,
+      description:
+        "The public showcase of companies, platforms, products and stories across the O4A group.",
     },
+    contactPoint: contactPoints.length === 1 ? contactPoints[0] : contactPoints,
     address: {
       "@type": "PostalAddress",
       addressCountry: COMPANY.address.addressCountry,
@@ -29,10 +57,15 @@ export function buildCorporationSchema() {
 export function buildWebSiteSchema() {
   return {
     "@context": "https://schema.org",
+    "@id": `${COMPANY.url}/#website`,
     "@type": "WebSite",
     name: COMPANY.name,
-    alternateName: COMPANY.alternateName,
+    alternateName: [...COMPANY.alternateName, "O4A World"],
     url: COMPANY.url,
+    description:
+      "Official corporate website of O4A Innovations, a Nigeria-based investment company building software businesses and backing selected ventures.",
+    inLanguage: "en",
+    publisher: { "@id": `${COMPANY.url}/#organization` },
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -67,16 +100,23 @@ export function buildNewsArticleSchema(config: NewsArticleConfig) {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: config.headline,
+    description: config.description,
     image: [config.imageUrl],
     datePublished: config.datePublished,
     dateModified: config.dateModified || config.datePublished,
+    ...(config.articleSection && { articleSection: config.articleSection }),
+    ...(config.keywords?.length && { keywords: config.keywords }),
+    inLanguage: "en",
+    isAccessibleForFree: true,
     author: {
       "@type": "Organization",
+      "@id": `${COMPANY.url}/#organization`,
       name: COMPANY.name,
       url: COMPANY.url,
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${COMPANY.url}/#organization`,
       name: COMPANY.name,
       logo: {
         "@type": "ImageObject",

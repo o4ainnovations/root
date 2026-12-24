@@ -2,6 +2,7 @@ export interface PageSeoConfig {
   title: string;
   description: string;
   path: string;
+  keywords?: string[];
   ogType?: "website" | "article";
   ogImage?: {
     url: string;
@@ -38,6 +39,9 @@ export interface NewsArticleConfig {
   imageUrl: string;
   datePublished: string;
   dateModified?: string;
+  description?: string;
+  articleSection?: string;
+  keywords?: string[];
 }
 
 export interface PersonConfig {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { COMPANY } from "@/lib/seo/constants";
 
 const footerLinks = [
   { href: "/portfolio", label: "Portfolio" },
@@ -46,11 +47,17 @@ export function Footer() {
           </nav>
 
           <nav className="flex flex-col gap-2">
+            <a href={COMPANY.worldUrl} className="nav-link text-xs tracking-wider">
+              O4A World
+            </a>
             <Link href="/legal#privacy" className="nav-link text-xs tracking-wider">
               Privacy Policy
             </Link>
             <Link href="/legal#terms" className="nav-link text-xs tracking-wider">
               Terms of Service
+            </Link>
+            <Link href="/legal#investment-terms" className="nav-link text-xs tracking-wider">
+              Investment Disclaimers
             </Link>
           </nav>
         </div>

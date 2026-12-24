@@ -11,7 +11,7 @@ export async function createPressRelease(data: {
   slug: string;
   date?: string;
   body?: unknown;
-  category?: "corporate" | "product" | "partnership";
+  category?: "corporate" | "investment" | "product" | "partnership";
   featured?: boolean;
 }) {
   const parsed = createPressReleaseSchema.safeParse(data);
@@ -44,7 +44,7 @@ export async function updatePressRelease(
     slug: string;
     date: string;
     body: unknown;
-    category: "corporate" | "product" | "partnership";
+    category: "corporate" | "investment" | "product" | "partnership";
     featured: boolean;
   }>,
 ) {

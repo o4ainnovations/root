@@ -45,7 +45,7 @@ export interface PressRelease {
   slug: { current: string };
   date: string;
   body: unknown;
-  category: "corporate" | "product" | "partnership";
+  category: "corporate" | "investment" | "product" | "partnership";
   pdf?: {
     asset: { _ref: string };
   };
@@ -93,7 +93,7 @@ export interface ContactSubmission {
   _createdAt?: string;
   name: string;
   email: string;
-  category: "general" | "media" | "investor" | "partnership" | "legal";
+  category: "general" | "media" | "investor" | "investment" | "partnership" | "legal";
   subject?: string;
   message: string;
   attachments?: {

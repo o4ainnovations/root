@@ -10,7 +10,7 @@ export async function generateMetadata() {
   );
   return buildMetadata({
     title: pageContent?.seo?.metaTitle || "Contact",
-    description: pageContent?.seo?.metaDescription || "Get in touch with O4A. For media, investor, partnership, and general inquiries.",
+    description: pageContent?.seo?.metaDescription || "Get in touch with O4A Innovations. Use the contact form for general inquiries, or email media, investor, or partnership teams directly.",
     path: "/contact",
   });
 }
@@ -52,27 +52,36 @@ export default async function ContactPage() {
             </h4>
             <dl className="space-y-4">
               <div>
-                <dt className="label-uppercase">General</dt>
+                <dt className="label-uppercase">Press</dt>
                 <dd className="font-serif text-foreground mt-1">
-                  {(b.generalEmail as string) || COMPANY.contact.general}
-                </dd>
-              </div>
-              <div>
-                <dt className="label-uppercase mt-3">Press</dt>
-                <dd className="font-serif text-foreground mt-1">
-                  {(b.pressEmail as string) || COMPANY.contact.press}
+                  <a
+                    href={`mailto:${(b.pressEmail as string) || COMPANY.contact.press}`}
+                    className="hover:text-gold transition-colors"
+                  >
+                    {(b.pressEmail as string) || COMPANY.contact.press}
+                  </a>
                 </dd>
               </div>
               <div>
                 <dt className="label-uppercase mt-3">Investors</dt>
                 <dd className="font-serif text-foreground mt-1">
-                  {(b.investorsEmail as string) || COMPANY.contact.investors}
+                  <a
+                    href={`mailto:${(b.investorsEmail as string) || COMPANY.contact.investors}`}
+                    className="hover:text-gold transition-colors"
+                  >
+                    {(b.investorsEmail as string) || COMPANY.contact.investors}
+                  </a>
                 </dd>
               </div>
               <div>
                 <dt className="label-uppercase mt-3">Partnerships</dt>
                 <dd className="font-serif text-foreground mt-1">
-                  {(b.partnershipsEmail as string) || COMPANY.contact.partnerships}
+                  <a
+                    href={`mailto:${(b.partnershipsEmail as string) || COMPANY.contact.partnerships}`}
+                    className="hover:text-gold transition-colors"
+                  >
+                    {(b.partnershipsEmail as string) || COMPANY.contact.partnerships}
+                  </a>
                 </dd>
               </div>
             </dl>
@@ -83,7 +92,7 @@ export default async function ContactPage() {
               Office
             </h4>
             <p className="font-serif text-foreground text-sm leading-relaxed">
-              {(b.officeLocation as string) || "United Kingdom"}
+              {(b.officeLocation as string) || "Nigeria"}
             </p>
           </div>
         </aside>

@@ -3,18 +3,19 @@ import { COMPANY } from "./constants";
 import { PageSeoConfig } from "./types";
 
 export function buildMetadata(config: PageSeoConfig): Metadata {
-  const { title, description, path, ogType, ogImage, article, robots } = config;
+  const { title, description, path, keywords, ogType, ogImage, article, robots } = config;
 
   const url = `${COMPANY.url}${path}`;
   const image = ogImage || COMPANY.ogImage;
   const fullTitle =
     path === "/"
-      ? `${COMPANY.name} | A Holding Company`
+      ? `${COMPANY.name} Innovations | Investment Company`
       : `${title} | ${COMPANY.name}`;
 
   return {
-    title: fullTitle,
+    title: { absolute: fullTitle },
     description,
+    ...(keywords?.length ? { keywords } : {}),
 
     metadataBase: new URL(COMPANY.url),
 
@@ -32,7 +33,7 @@ export function buildMetadata(config: PageSeoConfig): Metadata {
       description,
       url,
       siteName: COMPANY.name,
-      locale: "en_GB",
+      locale: "en_NG",
       type: ogType || "website",
       images: [
         {

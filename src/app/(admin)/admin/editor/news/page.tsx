@@ -29,6 +29,7 @@ function slugify(text: string): string {
 
 const categoryColors: Record<PressRelease["category"], string> = {
   corporate: "bg-ink/10 text-ink border-ink/20",
+  investment: "bg-blue-50 text-blue-800 border-blue-200",
   product: "bg-green-50 text-green-800 border-green-200",
   partnership: "bg-amber-50 text-amber-800 border-amber-200",
 };
@@ -52,7 +53,7 @@ export default function NewsEditorPage() {
   const [releaseTitle, setReleaseTitle] = useState("");
   const [releaseSlug, setReleaseSlug] = useState("");
   const [releaseCategory, setReleaseCategory] = useState<
-    "corporate" | "product" | "partnership"
+    "corporate" | "investment" | "product" | "partnership"
   >("corporate");
   const [releaseFeatured, setReleaseFeatured] = useState(false);
   const [releaseBody, setReleaseBody] = useState("");
@@ -433,6 +434,7 @@ export default function NewsEditorPage() {
                       setReleaseCategory(
                         e.target.value as
                           | "corporate"
+                          | "investment"
                           | "product"
                           | "partnership"
                       )
@@ -440,6 +442,7 @@ export default function NewsEditorPage() {
                     className="w-full rounded-none border-border bg-background font-serif px-2.5 py-1 text-base h-8 border outline-none"
                   >
                     <option value="corporate">Corporate</option>
+                    <option value="investment">Investment</option>
                     <option value="product">Product</option>
                     <option value="partnership">Partnership</option>
                   </select>

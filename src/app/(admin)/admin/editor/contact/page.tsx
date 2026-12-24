@@ -19,7 +19,6 @@ export default function ContactEditorPage() {
   const [metaTitle, setMetaTitle] = useState(CONTACT_DEFAULTS.metaTitle);
   const [metaDescription, setMetaDescription] = useState(CONTACT_DEFAULTS.metaDescription);
   const [introText, setIntroText] = useState(CONTACT_DEFAULTS.introText);
-  const [generalEmail, setGeneralEmail] = useState(CONTACT_DEFAULTS.generalEmail);
   const [pressEmail, setPressEmail] = useState(CONTACT_DEFAULTS.pressEmail);
   const [investorsEmail, setInvestorsEmail] = useState(CONTACT_DEFAULTS.investorsEmail);
   const [partnershipsEmail, setPartnershipsEmail] = useState(CONTACT_DEFAULTS.partnershipsEmail);
@@ -36,7 +35,6 @@ export default function ContactEditorPage() {
           setMetaDescription(doc.seo?.metaDescription || CONTACT_DEFAULTS.metaDescription);
           const b = doc.body as Record<string, unknown> || {};
           setIntroText((b.introText as string) || CONTACT_DEFAULTS.introText);
-          setGeneralEmail((b.generalEmail as string) || CONTACT_DEFAULTS.generalEmail);
           setPressEmail((b.pressEmail as string) || CONTACT_DEFAULTS.pressEmail);
           setInvestorsEmail((b.investorsEmail as string) || CONTACT_DEFAULTS.investorsEmail);
           setPartnershipsEmail((b.partnershipsEmail as string) || CONTACT_DEFAULTS.partnershipsEmail);
@@ -54,7 +52,7 @@ export default function ContactEditorPage() {
         title: "Contact",
         slug: "contact",
         seo: { metaTitle, metaDescription },
-        body: { introText, generalEmail, pressEmail, investorsEmail, partnershipsEmail, officeLocation },
+        body: { introText, pressEmail, investorsEmail, partnershipsEmail, officeLocation },
       });
       toast.success("Contact page updated.");
       router.refresh();
@@ -109,7 +107,7 @@ export default function ContactEditorPage() {
 
         <section className="space-y-4 border-t border-hairline pt-8">
           <h2 className="font-heading text-xl font-bold text-ink">Contact Emails</h2>
-          {[{ label: "General", value: generalEmail, setter: setGeneralEmail }, { label: "Press", value: pressEmail, setter: setPressEmail }, { label: "Investors", value: investorsEmail, setter: setInvestorsEmail }, { label: "Partnerships", value: partnershipsEmail, setter: setPartnershipsEmail }].map((f) => (
+          {[{ label: "Press", value: pressEmail, setter: setPressEmail }, { label: "Investors", value: investorsEmail, setter: setInvestorsEmail }, { label: "Partnerships", value: partnershipsEmail, setter: setPartnershipsEmail }].map((f) => (
             <div key={f.label}>
               <label className="label-uppercase block mb-2">{f.label} Email</label>
               <Input value={f.value} onChange={(e) => f.setter(e.target.value)} className="rounded-none border-border bg-background font-serif" />
@@ -121,7 +119,7 @@ export default function ContactEditorPage() {
           <h2 className="font-heading text-xl font-bold text-ink">Office</h2>
           <div>
             <label className="label-uppercase block mb-2">Office Location</label>
-            <Input value={officeLocation} onChange={(e) => setOfficeLocation(e.target.value)} placeholder="United Kingdom" className="rounded-none border-border bg-background font-serif" />
+            <Input value={officeLocation} onChange={(e) => setOfficeLocation(e.target.value)} placeholder="Nigeria" className="rounded-none border-border bg-background font-serif" />
           </div>
         </section>
 

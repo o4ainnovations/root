@@ -34,11 +34,11 @@ const fallbackTimeline = [
     year: "2026",
     title: "O4A Founded",
     description:
-      "O4A was established as a holding company to build, operate, and invest in transformative businesses across technology, media, and services.",
+      "O4A Innovations was established as an investment company to found, build, and back software businesses and selected ventures, with a focus on Nigeria.",
   },
 ];
 
-const defaultMissionText = `O4A exists to build, operate, and invest in businesses that solve meaningful problems. We are a holding company that provides capital, operational expertise, and strategic guidance to our portfolio companies, allowing them to focus on what they do best.
+const defaultMissionText = `O4A Innovations is an investment company that founds, builds, operates, and invests in businesses that solve meaningful problems. Software is our core focus; for non-software ventures we invest primarily in Nigeria. We provide capital, operational expertise, and strategic guidance to the companies we build and back, allowing their teams to focus on what they do best.
 
 Our approach is patient and long-term. We do not flip companies — we build them. We invest in exceptional teams, provide the resources they need to succeed, and maintain ownership over decades, not quarters.
 
@@ -63,10 +63,9 @@ export default async function AboutPage() {
     : fallbackTimeline);
 
   const stats = [
-    { value: 1, label: "Subsidiaries" },
-    { value: 5, label: "Active Projects" },
-    { value: (b.foundedYear as number) || 2026, label: "Founded" },
-    { value: 3, label: "Industries" },
+    { value: 2, label: "Focus areas" },
+    { value: Number(b.foundedYear) || 2026, label: "Founded" },
+    { value: 1, label: "Investment programme" },
   ];
 
   return (
@@ -168,13 +167,13 @@ export default async function AboutPage() {
               <div>
                 <dt className="label-uppercase mt-2">Headquarters</dt>
                 <dd className="font-serif text-foreground">
-                  {(b.headquarters as string) || "United Kingdom"}
+                  {(b.headquarters as string) || "Nigeria"}
                 </dd>
               </div>
               <div>
                 <dt className="label-uppercase mt-2">Structure</dt>
                 <dd className="font-serif text-foreground">
-                  {(b.structure as string) || "Private Holding Company"}
+                  {(b.structure as string) || "Private Investment Company"}
                 </dd>
               </div>
             </dl>

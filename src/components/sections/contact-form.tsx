@@ -12,6 +12,7 @@ const categories = [
   { value: "general", label: "General Inquiry" },
   { value: "media", label: "Media / Press" },
   { value: "investor", label: "Investor Relations" },
+  { value: "investment", label: "Investment Proposal" },
   { value: "partnership", label: "Partnership Inquiry" },
   { value: "legal", label: "Legal / Compliance" },
 ];

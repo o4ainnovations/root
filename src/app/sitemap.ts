@@ -12,7 +12,7 @@ interface SitemapEntry {
 }
 
 export default async function Sitemap() {
-  const [subsidiaries, releases] = await Promise.all([
+  const [subsidiaries, releases, docs] = await Promise.all([
     sanityFetch<Subsidiary[]>({
       query: `*[_type == "subsidiary" && status == "active"] { _id, slug, _updatedAt }`,
       tags: ["subsidiary"],
@@ -20,6 +20,11 @@ export default async function Sitemap() {
     sanityFetch<PressRelease[]>({
       query: `*[_type == "pressRelease"] | order(date desc) { _id, slug, _updatedAt, date }`,
       tags: ["pressRelease"],
+      revalidate: 300,
+    }),
+    sanityFetch<{ slug: { current: string }; _updatedAt?: string; lastUpdated?: string }[]>({
+      query: `*[_type == "pageContent" && slug.current in ["investment-framework","general-venture-requirements","software-requirements"]] { slug, _updatedAt, lastUpdated }`,
+      tags: ["pageContent"],
       revalidate: 300,
     }),
   ]);
@@ -34,6 +39,7 @@ export default async function Sitemap() {
     { url: `${BASE_URL}/careers/jobs`, lastModified: new Date().toISOString(), changeFrequency: "daily", priority: 0.7 },
     { url: `${BASE_URL}/contact`, lastModified: new Date().toISOString(), changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE_URL}/esg`, lastModified: new Date().toISOString(), changeFrequency: "monthly", priority: 0.5 },
+    { url: `${BASE_URL}/legal`, lastModified: new Date().toISOString(), changeFrequency: "monthly", priority: 0.5 },
   ];
 
   const subsidiaryRoutes: SitemapEntry[] = subsidiaries.map((s) => ({
@@ -50,5 +56,12 @@ export default async function Sitemap() {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...subsidiaryRoutes, ...pressRoutes];
+  const docRoutes: SitemapEntry[] = docs.map((d) => ({
+    url: `${BASE_URL}/doc/${d.slug.current}`,
+    lastModified: d._updatedAt || d.lastUpdated || new Date().toISOString(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...subsidiaryRoutes, ...pressRoutes, ...docRoutes];
 }

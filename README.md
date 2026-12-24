@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/icon.png" alt="O4A" width="120" />
+  <img src="public/images/o4a-mark.png" alt="O4A" width="120" />
 </p>
 
 <h1 align="center">O4A Innovations</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://o4ainnovations.com"><strong>o4ainnovations.com</strong></a>
+  <a href="https://www.o4ainnovations.com"><strong>o4ainnovations.com</strong></a>
 </p>
 
 ---

@@ -9,6 +9,7 @@ import type { PressRelease } from "@/types";
 
 const categoryLabels: Record<string, string> = {
   corporate: "Corporate",
+  investment: "Investment",
   product: "Product",
   partnership: "Partnership",
 };
@@ -72,6 +73,14 @@ export function PressList({
                     >
                       {categoryLabels[release.category] || release.category}
                     </Badge>
+                    {release.featured && (
+                      <Badge
+                        variant="outline"
+                        className="rounded-none font-sans uppercase text-[0.625rem] tracking-wider border-gold text-gold bg-gold/10"
+                      >
+                        Featured
+                      </Badge>
+                    )}
                   </div>
                   <h4 className="font-heading text-xl font-bold text-ink mb-2">
                     {release.title}

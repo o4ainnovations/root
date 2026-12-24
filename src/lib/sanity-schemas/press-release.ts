@@ -27,6 +27,7 @@ const pressRelease = {
       options: {
         list: [
           { title: "Corporate", value: "corporate" },
+          { title: "Investment", value: "investment" },
           { title: "Product", value: "product" },
           { title: "Partnership", value: "partnership" },
         ],

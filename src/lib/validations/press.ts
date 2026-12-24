@@ -5,7 +5,7 @@ export const createPressReleaseSchema = z.object({
   slug: z.string().min(1, "Slug is required").regex(/^[a-z0-9-]+$/, "Slug must be lowercase, alphanumeric with hyphens"),
   date: z.string().optional(),
   body: z.unknown().optional(),
-  category: z.enum(["corporate", "product", "partnership"]).optional(),
+  category: z.enum(["corporate", "investment", "product", "partnership"]).optional(),
   featured: z.boolean().optional(),
 });
 
